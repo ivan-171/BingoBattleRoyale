@@ -25,3 +25,6 @@ Impulso conserva exactamente el algoritmo anterior. Reserva aplica floor(n/2) ma
 | 3 | 93,84% / 4,38% | 68,88% / 4,71% |
 | 4 | 98,34% / 6,14% | 84,05% / 7,19% |
 Reserva compensa la menor supervivencia inicial con casillas todavía libres. En nivel 1 la tasa total de victoria es similar (no se demuestra mejora estadística); entre quienes pasan el primer corte, la victoria fue 3,45% frente al 2,59% de Impulso. A nivel máximo, 8,56% frente a 6,25% entre supervivientes. Son resultados simulados, no promesas ni probabilidades exactas. Modo puro intacto.
+
+## V1.2 — cierre y legibilidad
+La información decisiva debe estar donde el jugador ya mira, no al final de la página: bola, umbral provisional, cartón y 100 asientos visibles simultáneamente. Cada corte indica explícitamente el siguiente objetivo y permite una pausa. Se preservan todos los resultados deterministas de V1.1, sin nuevos sistemas de progresión. El gesto principal permanece fijo; los controles se pueden usar también con teclado.

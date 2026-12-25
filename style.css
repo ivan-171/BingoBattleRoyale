@@ -130,3 +130,45 @@ footer{font-size:10px;color:#735f72;line-height:1.4;padding-top:5px}
 .charm-sun::before{content:"";position:absolute;inset:7px;border:2px solid currentColor;border-radius:50%;background:currentColor}
 .charm-sun::after{content:"";position:absolute;inset:0;border:2px dotted currentColor;border-radius:50%}
 .charm-moon::before{content:"";position:absolute;width:20px;height:22px;left:3px;top:2px;border-radius:50%;box-shadow:-5px 2px 0 0 currentColor}
+
+/* Arena v1.2: a visible spectator strip at phone scale. */
+.mini-arena{display:none}
+.rank-cutoff{display:block;font-size:10px;font-weight:650;color:#f9d59e;line-height:1.25;margin-top:3px;text-align:right;max-width:100px}
+.below-cut .rank-cutoff{color:#ffc6b9}
+.home-link{min-width:44px;min-height:44px}
+.game-top{grid-template-columns:44px minmax(0,1fr) auto}
+.action-dock .primary,.action-dock .secondary{min-height:44px}
+@media(max-width:700px){
+  .mini-arena{display:block;order:1;padding:2px 5px 5px;margin:0 0 5px;border-bottom:1px solid #796888}
+  .mini-arena-label{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:10px;color:#f7e8d9;line-height:1.2;margin-bottom:3px}
+  .mini-arena-label b{font-size:11px;font-variant-numeric:tabular-nums}
+  .mini-arena-label span{font-weight:700;color:#f9d59e}
+  .mini-arena .arena{grid-template-columns:repeat(25,minmax(0,1fr));gap:2px 4px;max-width:none;margin:0}
+  .mini-arena .arena i{height:5px;aspect-ratio:auto;border-radius:2px;opacity:1}
+  .mini-arena .arena .out{background:#55475c;opacity:1}
+  .mini-arena .arena .you{outline:1px solid #f7ab99;outline-offset:1px;background:#ffd287}
+  .side-play{display:block}
+  .side-play .arena-panel{display:none}
+  .main-play .ticket{order:3}
+  .main-play .cut-result{order:2}
+  .rank-cutoff{display:none}
+  .game-top{padding-block:2px}
+  .draw-stage{margin-bottom:4px}
+  .standings>div{grid-template-columns:34px 1fr auto}
+  .standings>div strong{grid-column:auto}
+}
+@media(max-width:350px){
+  .game-top{padding-inline:7px}
+  .cell{aspect-ratio:1.43;font-size:22px}
+  .cut-path{padding-block:3px}
+  .ticket-head{padding-bottom:2px}
+  .letter-head{padding-block:2px}
+  .draw-stage{min-height:54px}
+  .home-hero{min-height:190px;padding-top:16px;padding-bottom:15px}
+}
+@media(orientation:landscape) and (max-height:570px) and (min-width:701px){
+  .rank-cutoff{text-align:left}
+  .home-link{min-height:44px}
+  .game-top{padding-block:1px}
+  .cell{height:clamp(27px,calc((100dvh - 245px)/5),43px)}
+}
