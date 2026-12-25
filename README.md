@@ -4,3 +4,4 @@ Juega desde GitHub Pages. Puedes instalarlo como webapp y jugar sin conexión de
 ## Pruebas
 `node --test engine.test.cjs` verifica invariantes, cortes, reglas y determinismo.
 `node balance.cjs` reproduce las 60.000 partidas de balance. Consulta DESIGN.md.
+V1.1: tras desbloquear el primer amuleto, elige Impulso (todas las marcas al principio) o Reserva (parte después del primer corte). `node balance-amulets.cjs` reproduce las 96.000 partidas de comparación.

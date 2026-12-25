@@ -4,3 +4,8 @@
 ## Navegación y resultado
 Chromium emulando 320×568, 393×852, 844×390, 1280×900. Cuatro partidas completas con semillas de test independientes: puestos 84, 1, 8 y 2. Pruebas sobre la interfaz real: recorrer cortes, sortear manual y automáticamente, pausar, reanudar tras recarga a la misma bola, resultado y XP una sola vez, portada tras resultado, amuleto I desbloqueado y aplicado, abandonar voluntariamente, abrir offline con service worker. Comparación de cada resultado con el motor. Ningún error JavaScript ni desbordamiento horizontal detectado. Capturas inspeccionadas, orientación horizontal compactada.
 Limitaciones: no se ha probado físicamente en iPhone; no hay servidor multijugador; 99 rivales son simulados. Las simulaciones no garantizan tasas en sesiones individuales.
+
+## V1.1 — amuletos
+8 pruebas unitarias, incluyendo Reserva solo tras el corte, número de marcas y determinismo. 500 partidas clásicas comparadas estado por estado con motor v1.0: cartones, marcas, cortes y resultado idénticos.
+96.000 simulaciones de equilibrio por nivel y táctica; sin cambios de reglas de clasificación.
+Ocho recorridos de navegador emulado en 320×568, 393×852, 844×390 y 1280×900: cuatro clásicos (incluida migración de partida V1.0 sin campo strategy) y cuatro Reserva (puestos 67, 1, 2, 1); recuperación en cortes, tras activación, modo Puro, XP una sola vez, offline. Inspección visual del selector. No es prueba en dispositivo físico.

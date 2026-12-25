@@ -14,3 +14,14 @@ Las partidas dan 2–16 XP según puesto. Umbrales de 0/12/36/72/120 XP desbloqu
 12.000 semillas comunes × cinco niveles = 60.000 partidas. Resultados en balance.json, reproducibles con node balance.cjs. Probabilidad de ganar: 1,04%, 1,78%, 2,88%, 4,38%, 6,14%. Llegar al top 20: 20,18%, 31,60%, 45,70%, 60,13%, 73,66%. Son estimaciones de Monte Carlo, no promesas individuales; una derrota siempre es posible. La ventaja máxima multiplica aproximadamente x5,9 la frecuencia de victoria observada, pero no la garantiza. 
 ## Alcance
 v1.0: sesión local, resultado con puesto, trayectoria, historial y guardado de progreso/partida. Sin cuentas, conexión multijugador ni apuestas. Próximas fases: revisión de jugabilidad y accesibilidad, variantes de tablero y objetivos, y progresión con alternativas de decisión que no alteren el azar de las bolas. Primero probar el bucle de v1.0.
+
+## V1.1 — dos amuletos y una decisión real
+Impulso conserva exactamente el algoritmo anterior. Reserva aplica floor(n/2) marcas antes del sorteo y n−floor(n/2) marcas a casillas libres cuando comienza la segunda ronda, usando el mismo orden aleatorio generado antes del sorteo. No cambia las bolas, cartas o desempates. Si quedas eliminado antes, la reserva no se activa. No hay más de n comodines.
+96.000 simulaciones emparejadas (12.000 semillas × 4 niveles × 2 estrategias); resultados en `balance-amulets.json`.
+| Marcas | Impulso: top50 / victoria | Reserva: top50 / victoria |
+|---|---:|---:|
+| 1 | 68,88% / 1,78% | 50,18% / 1,73% |
+| 2 | 84,05% / 2,88% | 68,88% / 3,02% |
+| 3 | 93,84% / 4,38% | 68,88% / 4,71% |
+| 4 | 98,34% / 6,14% | 84,05% / 7,19% |
+Reserva compensa la menor supervivencia inicial con casillas todavía libres. En nivel 1 la tasa total de victoria es similar (no se demuestra mejora estadística); entre quienes pasan el primer corte, la victoria fue 3,45% frente al 2,59% de Impulso. A nivel máximo, 8,56% frente a 6,25% entre supervivientes. Son resultados simulados, no promesas ni probabilidades exactas. Modo puro intacto.

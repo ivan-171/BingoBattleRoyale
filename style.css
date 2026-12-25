@@ -105,3 +105,28 @@ footer{font-size:10px;color:#735f72;line-height:1.4;padding-top:5px}
 .cut-result{grid-column:1/-1}.main-play:has(.cut-result){grid-template-columns:110px minmax(0,1fr)}.main-play:has(.cut-result) .draw-stage{grid-column:1}.main-play:has(.cut-result) .cut-result{grid-column:2;grid-row:1}.main-play:has(.cut-result) .ticket{grid-column:1/-1}
 .arena{max-width:135px;gap:3px;margin:4px 0}.arena-panel,.standings{padding:5px 0}.arena-panel .quiet{display:none}.arena-panel h2,.standings h2{font-size:13px}.standings>div{font-size:10px;padding:3px 0;grid-template-columns:26px 1fr auto}.standings>div strong{font-size:9px}.action-dock{padding:5px 12px calc(5px + var(--safe))}.action-dock .primary,.action-dock .secondary{min-height:39px}
 }
+
+/* A small equipment ledger: two clear alternatives, not generic cards. */
+.amulet-picker{border:0;padding:0;margin:12px 0 16px;min-width:0}
+.amulet-picker legend{width:100%;padding:0 0 7px;color:var(--ink,#f4ecdf);font-size:.84rem;font-weight:800;letter-spacing:.045em}
+.amulet-picker legend span{float:right;color:#f5c26d}
+.charm-option{display:grid;grid-template-columns:35px minmax(0,1fr) 20px;gap:10px;align-items:center;text-align:left;width:100%;border:0;border-bottom:1px solid #61536b;background:transparent;color:#f9ebdc;padding:10px 4px;cursor:pointer;border-radius:0;min-height:52px}
+.charm-option[aria-pressed=true]{border-left:3px solid #efb65b;padding-left:10px;background:#44334b}
+.charm-option i{font:normal 29px Georgia,serif;color:#f5c26d;text-align:center}
+.charm-option b{display:block;font-size:1rem}
+.charm-option small{display:block;font-size:.73rem;line-height:1.3;color:#e4d6e3;margin-top:3px}
+.charm-option>span{opacity:0;color:#f5c26d;font-weight:900}
+.charm-option[aria-pressed=true]>span{opacity:1}
+.amulet-note{font-size:.75rem;color:#ddd1df;margin:10px 0}
+.charm-option:focus-visible{outline:2px solid #f5c26d;outline-offset:2px}
+.home-body .amulet-picker legend{color:var(--ink)}
+.home-body .amulet-picker legend span,.home-body .charm-option i{color:#873f55}
+.home-body .charm-option{color:var(--ink);border-bottom-color:#c4afb6}
+.home-body .charm-option[aria-pressed=true]{background:#eddbd5;border-left-color:#873f55}
+.home-body .charm-option small{color:#604759}
+.home-body .charm-option>span{color:#873f55}
+.home-body .amulet-note{color:#604759}
+.charm-option i.charm-sun,.charm-option i.charm-moon{display:block;position:relative;width:26px;height:26px;margin:auto}
+.charm-sun::before{content:"";position:absolute;inset:7px;border:2px solid currentColor;border-radius:50%;background:currentColor}
+.charm-sun::after{content:"";position:absolute;inset:0;border:2px dotted currentColor;border-radius:50%}
+.charm-moon::before{content:"";position:absolute;width:20px;height:22px;left:3px;top:2px;border-radius:50%;box-shadow:-5px 2px 0 0 currentColor}
