@@ -1,0 +1,3 @@
+const E=require('./engine.js');const counts=[0,1,2,3,4].map(()=>({wins:0,final:0,top8:0,top20:0,top50:0,sum:0,xp:0,draws:0}));const N=12000;
+for(let i=0;i<N;i++){let seed=Math.imul(i+1,2654435761)>>>0;for(let b=0;b<5;b++){const x=E.simulate(seed,b),a=counts[b];a.wins+=x.rank===1;a.final+=x.rank<=3;a.top8+=x.rank<=8;a.top20+=x.rank<=20;a.top50+=x.rank<=50;a.sum+=x.rank;a.xp+=x.xp;a.draws+=x.drawn}}
+console.log(JSON.stringify({N,counts:counts.map((x,i)=>({wild:i,win:x.wins/N,top3:x.final/N,top8:x.top8/N,top20:x.top20/N,top50:x.top50/N,averageRank:x.sum/N,averageXp:x.xp/N,averageDraws:x.draws/N}))},null,2));
